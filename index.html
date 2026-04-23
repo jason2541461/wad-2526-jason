@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Kongkow Cafe</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="index.css">
+    <style>
+
+        /* checkout button */
+        .checkout-btn {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Barlow', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 1000;
+            letter-spacing: 1px;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            background-color: #45a049;
+        }
+
+        /* depending on what device */
+        @media only screen and (max-width: 768px) {
+            .checkout-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+
+        /* anti-overlap */
+        .footer {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<!-- https://github.com/moseskarunia/wad-2526-teacher-moses -->
+
+<body>
+    <div class="header"></div>
+    <div class="content">
+        <img src="assets/logo_full.png" alt="Logo" class="logo" />
+
+        <div class="menu-grid" id="menu-grid"></div>
+        <div class="footer">
+            (c) Kongkow Cafe, 2025
+        </div>
+    </div>
+
+    <button class="checkout-btn" id="checkoutBtn">CHECK OUT</button>
+</body>
+
+<script src="db.js"></script>
+<script src="index.js"></script>
+
+</html>
