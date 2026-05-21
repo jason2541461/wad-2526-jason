@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KC - Order Confirmation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Import Font Barlow dari halaman utama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Barlow', sans-serif; }
+        
+        body { 
+            background-color: #f4f4f4;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 60vh;
+            background: url('../assets/header1.jpeg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-overlay {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.0);
+        }
+        .hero-content { 
+            position: relative; 
+            z-index: 2; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* .hero-content img {
+            width: 400px;
+            max-width: 90%;
+            height: auto;
+        } */
+
+        .confirmation-container {
+            position: relative;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            margin-top: -120px;
+            z-index: 10;
+            margin-bottom: 100px;
+        }
+
+        .confirmation-box {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            text-align: center;
+            color: #444;
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            font-family: 'Barlow', sans-serif;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            color: #333;
+            font-family: 'Barlow', sans-serif;
+        }
+        .item-left { display: flex; flex-direction: column; gap: 4px; }
+        .item-name { font-weight: 500; }
+        .item-qty { color: #777; font-size: 12px; }
+        
+        .item-right { font-weight: 500; }
+
+        .order-total {
+            margin-top: 20px;
+            padding-top: 15px;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+            font-family: 'Barlow', sans-serif;
+        }
+
+        /* --- FOOTER STYLE SESUAI HALAMAN UTAMA --- */
+        .footer {
+            background-color: #111; /* Hitam pekat */
+            color: #ccc;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 1000;
+            font-family: 'Barlow', sans-serif;
+        }
+
+        .footer-copyright {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .btn-finalize {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Barlow', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-finalize:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            background-color: #45a049;
+        }
+
+        /* Responsive untuk mobile */
+        @media only screen and (max-width: 768px) {
+            .footer {
+                padding: 16px 20px;
+            }
+            .btn-finalize {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .footer-copyright {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <img src="../assets/logo_full.png" alt="Kongkow Cafe Logo">
+        </div>
+    </div>
+
+    <div class="confirmation-container">
+        <div class="confirmation-box">
+            <h2 class="section-title">ORDER CONFIRMATION</h2>
+            
+            <div id="cart-list-container">
+            </div>
+
+            <div class="order-total">
+                <div class="total-row">
+                    <span id="total-item-count">0 Total</span>
+                    <span id="total-price-display">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER SESUAI HALAMAN UTAMA -->
+    <div class="footer">
+        <span class="footer-copyright">&copy; Kongkow Cafe, 2025</span>
+        <button class="btn-finalize" onclick="finalizeOrder()">
+            FINALIZE ORDER <span class="material-symbols-outlined" style="font-size: 18px;">check</span>
+        </button>
+    </div>
+
+    <script src="../db.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
